@@ -1,0 +1,167 @@
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  background-color: #f8f9fa;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border-left: 5px solid #43cea2;
+  border-radius: 7px;
+  transition: box-shadow 0.2s ease;
+  font-size: 1.05rem;
+  box-shadow: 0 1px 6px rgba(67,206,162,0.07);
+}
+
+li:hover {
+  box-shadow: 0 2px 12px rgba(67,206,162,0.13);
+}
+
+.delete-btn {
+  float: right;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 500;
+  transition: background 0.2s;
+  margin-left: 10px;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.calendar-container {
+  max-width: 700px;
+  margin: 50px auto;
+  background: #f7fafd;
+  padding: 32px 24px;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(67,206,162,0.10);
+  text-align: center;
+  position: relative;
+}
+
+.react-calendar {
+  width: 100% !important;
+  max-width: 650px;
+  font-size: 1.15rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(67,206,162,0.09);
+  margin: 0 auto 24px auto;
+  border: none;
+}
+
+.react-calendar__tile {
+  min-height: 70px;
+  border-radius: 10px;
+  transition: background 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background: #e0eafc;
+  box-shadow: 0 2px 8px rgba(67,206,162,0.13);
+}
+
+.calendar-task-completed {
+  background: linear-gradient(90deg, #43cea2 0%, #43cea2 100%) !important;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(67,206,162,0.13);
+}
+
+.calendar-task-incomplete {
+  background: linear-gradient(90deg, #e74c3c 0%, #e74c3c 100%) !important;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(231,76,60,0.13);
+}
+
+.calendar-task-future {
+  background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%) !important;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(67,206,162,0.13);
+}
+
+.calendar-task-icon {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 2;
+}
+
+.calendar-task-icon:hover {
+  transform: scale(1.2);
+}
+
+.calendar-task-popup {
+  position: absolute;
+  left: 50%;
+  top: 60px;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(67,206,162,0.13);
+  padding: 28px 32px;
+  min-width: 320px;
+  z-index: 10;
+  animation: fadeInPopup 0.4s;
+}
+
+@keyframes fadeInPopup {
+  from { opacity: 0; transform: translateX(-50%) scale(0.95);}
+  to { opacity: 1; transform: translateX(-50%) scale(1);}
+}
+
+.calendar-task-popup h3 {
+  color: #185a9d;
+  margin-bottom: 18px;
+}
+
+.calendar-task-popup ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+.calendar-task-popup li {
+  background: #e0eafc;
+  color: #185a9d;
+  margin-bottom: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(67,206,162,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.close-popup-btn {
+  background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.close-popup-btn:hover {
+  background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+  transform: scale(1.05);
+}

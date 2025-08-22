@@ -1,0 +1,146 @@
+.home-bg {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 80px auto 0 auto;
+  background: rgba(255,255,255,0.95);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  padding: 48px 36px 36px 36px;
+  text-align: center;
+  animation: fadeInUp 0.8s;
+}
+
+.home-title {
+  font-size: 2.6rem;
+  color: #185a9d;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 2px;
+  animation: popIn 0.7s;
+}
+
+.home-desc {
+  font-size: 1.18rem;
+  color: #185a9d;
+  margin-bottom: 32px;
+  animation: fadeIn 1.2s;
+}
+
+.home-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.home-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: 140px;
+  background: linear-gradient(120deg, #43cea2 0%, #185a9d 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.18rem;
+  border-radius: 18px;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(67,206,162,0.13);
+  transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 1px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeInBtn 0.7s forwards;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.home-btn:hover {
+  background: linear-gradient(120deg, #185a9d 0%, #43cea2 100%);
+  transform: scale(1.07) translateY(-4px);
+  box-shadow: 0 8px 32px rgba(67,206,162,0.18);
+}
+
+.home-btn::before {
+  content: '';
+  display: block;
+  margin-bottom: 12px;
+  font-size: 2.2rem;
+}
+
+.home-btn[href="/add-task"]::before { content: "📝"; }
+.home-btn[href="/tasks"]::before { content: "📋"; }
+.home-btn[href="/calendar"]::before { content: "📅"; }
+.home-btn[href="/analytics"]::before { content: "📊"; }
+
+.fade-in { animation-delay: 0.3s; }
+.delay-1 { animation-delay: 0.5s; }
+.delay-2 { animation-delay: 0.7s; }
+.delay-3 { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInBtn {
+  from { opacity: 0; transform: scale(0.95);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0;}
+  80% { transform: scale(1.08); opacity: 1;}
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0;}
+  to { opacity: 1;}
+}
+
+/* Animated background circles */
+.home-anim-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.home-anim-bg::before, .home-anim-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.18;
+  filter: blur(8px);
+}
+.home-anim-bg::before {
+  width: 340px; height: 340px;
+  background: #43cea2;
+  top: 10%; left: -80px;
+  animation: floatCircle 7s infinite alternate;
+}
+.home-anim-bg::after {
+  width: 260px; height: 260px;
+  background: #185a9d;
+  bottom: 8%; right: -60px;
+  animation: floatCircle 9s infinite alternate-reverse;
+}
+
+@keyframes floatCircle {
+  from { transform: translateY(0);}
+  to { transform: translateY(40px);}
+}
